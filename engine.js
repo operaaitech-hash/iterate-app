@@ -3,9 +3,23 @@
 
 export const PROVIDERS = {
   anthropic: { label: 'Claude', company: 'Anthropic', defaultModel: 'claude-opus-5-5', keyHint: 'sk-ant-...' },
-  openai: { label: 'ChatGPT', company: 'OpenAI', defaultModel: 'gpt-5', keyHint: 'sk-...' },
-  google: { label: 'Gemini', company: 'Google', defaultModel: 'gemini-2.5-pro', keyHint: 'AIza...' },
+  openai: { label: 'ChatGPT', company: 'OpenAI', defaultModel: 'gpt-6.2-sol', keyHint: 'sk-...' },
+  google: { label: 'Gemini', company: 'Google', defaultModel: 'gemini-3.8-flash', keyHint: 'AIza...' },
 };
+
+// Models the providers have switched off, and what each provider says to use instead.
+// A saved setting that still names one of these is moved to its replacement.
+// gpt-5 was shut down on 11 Dec 2026; gemini-2.5-pro on 1 Dec 2026.
+export const RETIRED = {
+  'gpt-5': 'gpt-6.2-sol',
+  'gpt-5-2025-08-07': 'gpt-6.2-sol',
+  'gemini-2.5-pro': 'gemini-3.8-flash',
+};
+
+export function modelFor(id, saved) {
+  const m = (saved || '').trim();
+  return RETIRED[m] || m || PROVIDERS[id].defaultModel;
+}
 
 export const MODES = {
   quick: { label: 'Quick', rounds: 1, allReviewers: false, finalCheck: false, effort: 'low',
@@ -303,7 +317,7 @@ export function activeProviders(settings) {
   return Object.keys(PROVIDERS)
     .filter((id) => settings.providers?.[id]?.key && settings.providers[id].enabled !== false)
     .map((id) => ({ id, ...PROVIDERS[id], key: settings.providers[id].key.trim(),
-      model: (settings.providers[id].model || PROVIDERS[id].defaultModel).trim() }));
+      model: modelFor(id, settings.providers[id].model) }));
 }
 
 function mergeFlags(draft, reviews, localTells) {

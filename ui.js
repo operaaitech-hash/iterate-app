@@ -1,4 +1,4 @@
-import { PROVIDERS, MODES, DEFAULT_RULES, run, activeProviders, listModels, callModel } from './engine.js';
+import { PROVIDERS, MODES, DEFAULT_RULES, run, activeProviders, listModels, callModel, modelFor } from './engine.js';
 
 const KEY = 'iterate.v1';
 const view = document.getElementById('view');
@@ -354,7 +354,7 @@ function renderSettings() {
             <input id="key-${id}" type="password" autocomplete="off" spellcheck="false" placeholder="${p.keyHint}" value="${esc(s.key || '')}"></div>
           <div class="field"><label for="model-${id}">Model</label>
             <div class="with-btn">
-              <input id="model-${id}" type="text" list="models-${id}" spellcheck="false" value="${esc(s.model || p.defaultModel)}">
+              <input id="model-${id}" type="text" list="models-${id}" spellcheck="false" value="${esc(modelFor(id, s.model))}">
               <datalist id="models-${id}"></datalist>
               <button class="btn ghost small-btn" data-list>List</button>
             </div></div>
@@ -411,7 +411,7 @@ function renderSettings() {
       store();
       say('Testing');
       try {
-        await callModel(id, { key: state.providers[id].key, model: state.providers[id].model, system: 'Reply with the single word: ready', user: 'Are you there?', effort: 'low' });
+        await callModel(id, { key: state.providers[id].key, model: modelFor(id, state.providers[id].model), system: 'Reply with the single word: ready', user: 'Are you there?', effort: 'low' });
         say(storageOk ? 'Working. Saved in this browser.' : 'Working, but this browser will not keep the key after you close the tab.', 'ok');
         $('.state', box).textContent = 'Key saved'; $('.state', box).classList.add('on');
       } catch (e) { say(e.message, 'err'); }
