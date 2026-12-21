@@ -119,7 +119,7 @@ textarea.mid { min-height: 92px; }
 .letter mark.left { border-bottom-style: dotted; }
 .letter del { color: var(--muted-on-paper); text-decoration-color: var(--red); }
 .sheet .actions { margin-top: 24px; }
-.example-tag { font: 600 11px/1 var(--sans); letter-spacing: 0.06em; color: var(--red); margin-bottom: 10px; }
+.example-tag { font: 600 12.5px/1 var(--sans); color: var(--red); margin-bottom: 10px; }
 
 .section { margin-top: 34px; }
 .section > h2 { margin-bottom: 14px; }

@@ -165,7 +165,7 @@ function sheetHtml() {
       ], '');
   return `
   <div class="sheet">
-    ${example ? '<div class="example-tag">EXAMPLE, NOT A LIVE REVIEW</div>' : ''}
+    ${example ? '<div class="example-tag">Example, not a live review</div>' : ''}
     <div class="sheet-head">
       <span class="status">${status}. ${who}${r.checked && changed ? ', then checked again' : ''}.</span>
       ${changed ? `<button class="btn line small-btn" data-act="toggle">${showOriginal ? 'Show final' : 'Show your draft'}</button>` : ''}
@@ -372,7 +372,7 @@ function renderSettings() {
       <select id="lead">${active.length ? active.map((p) => `<option value="${p.id}" ${state.lead === p.id ? 'selected' : ''}>${p.label}</option>`).join('') : '<option>Add a key first</option>'}</select>
     </div>
     <p class="actions"><button class="link" data-wipe>Delete everything saved in this browser</button></p>
-    <p class="small">Each review makes several calls to each provider, billed to your keys. Refined with three reviewers is about seven calls; High stakes is up to thirteen.</p>
+    <p class="small">Each review makes several calls to each provider, billed to your keys. With three reviewers, Refined is usually seven calls and High stakes is up to fifteen.</p>
   </div>`;
 
   $('#lead').addEventListener('change', (e) => { state.lead = e.target.value; save(); });
